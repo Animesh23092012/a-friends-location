@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050807">
+<title>A Friend's Location</title>
+<style>
+:root{--g:#48ff91;--bg:#050907;--panel:#09140d;--muted:#9ab7a3}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px;display:grid;place-items:center;background:radial-gradient(ellipse at top,#153322 0,#07100a 45%,#020403 100%);color:#eaffef;font-family:Consolas,Monaco,monospace}
+.card{width:min(780px,100%);background:rgba(5,14,8,.97);border:1px solid #285b3b;border-radius:16px;overflow:hidden;box-shadow:0 0 45px #00ff6620}
+header{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;background:#0c1c12;border-bottom:1px solid #285b3b;color:var(--g);font-size:12px;letter-spacing:1px}
+main{padding:clamp(20px,5vw,40px)}.tag{font-size:11px;letter-spacing:2px;color:#91b49b}
+h1{font-size:clamp(27px,6vw,43px);color:var(--g);margin:12px 0;text-shadow:0 0 16px #48ff9140}
+p{line-height:1.65;color:#c1d9c8}.small{font-size:12px;color:#87a590}
+button{font:inherit;font-weight:bold;padding:13px 17px;border-radius:8px;border:1px solid var(--g);background:#10351f;color:#caffd9;cursor:pointer}
+button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:wait}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.terminal{height:255px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;border:1px solid #245336;border-radius:9px;background:#020604;color:#72ffa4;font-size:13px;line-height:1.75}
+.track{height:9px;border-radius:30px;background:#1b3323;overflow:hidden;margin:17px 0 8px}.fill{height:100%;width:0;background:linear-gradient(90deg,#159447,#9affbd);box-shadow:0 0 14px #48ff91;transition:width .15s}
+.meta{display:flex;justify-content:space-between;color:#9ab7a3;font-size:12px}
+.hide{display:none!important}.center{text-align:center}.red{color:#ff667a}.big{font-size:clamp(28px,7vw,48px)}
+.choices{display:flex;gap:12px;margin:23px 0}.choices button{flex:1;font-size:18px;padding:17px}.yes{background:#123d24;border-color:#48ff91}.no{background:#3a121a;border-color:#ff667a;color:#ffd7dc}
+textarea{display:block;width:100%;min-height:100px;margin-top:10px;padding:13px;border-radius:9px;border:1px solid #285b3b;background:#020604;color:#eaffef;font:inherit;resize:vertical}
+.result{margin-top:14px;border:1px dashed #39744d;border-radius:8px;padding:12px;color:#caffd9;white-space:pre-wrap}
+footer{text-align:center;color:#65816d;font-size:10px;padding:0 15px 17px}
+</style>
+</head>
+<body>
+<div class="card">
+<header><span>● A FRIEND'S LOCATION</span><span id="timer">READY</span></header>
+<main>
+<section id="start">
+<div class="tag">SECURE SESSION INITIALIZATION</div>
+<h1>DEVICE VERIFICATION</h1>
+<p>Before continuing, your browser may ask whether you want to share your location. This is optional. The page does not save or send your location. If you decline, the prank continues normally.</p>
+<p class="small">The upcoming camera, microphone, contacts and storage screens are only visual effects. They do not access your phone or personal information.</p>
+<div class="actions"><button id="begin">CONTINUE →</button></div>
+<p class="small" id="locationStatus" aria-live="polite"></p>
+</section>
+<section id="permissions" class="hide">
+<div class="tag">DEVICE CHECK // VISUAL SIMULATION</div><h1>VERIFYING MODULES...</h1>
+<div class="terminal" id="permissionLog" aria-live="polite"></div>
+<div class="track"><div class="fill" id="permissionFill"></div></div>
+<div class="meta"><span>SIMULATED CHECKS</span><span id="permissionCount">5s</span></div>
+</section>
+<section id="hacking" class="hide">
+<div class="tag">VIRTUAL TERMINAL // FICTIONAL ENVIRONMENT</div><h1 class="red">RUNNING SYSTEM SEQUENCE</h1>
+<div class="terminal" id="hackLog" aria-live="polite"></div>
+<div class="track"><div class="fill" id="hackFill"></div></div>
+<div class="meta"><span id="hackStatus">INITIALIZING</span><span id="hackCount">30s</span></div>
+</section>
+<section id="reveal" class="hide center">
+<div class="tag">SIMULATION FINISHED</div><h1 class="big">ACCESS GRANTED ✓</h1>
+<p class="big" style="color:#fff">WAIT... I HAVE ONE QUESTION</p>
+<h1 class="big">CAN I SIT WITH YOU? 🥹</h1>
+<div class="choices"><button class="yes" id="yes">YES ❤️</button><button class="no" id="no">NO 😭</button></div>
+<label class="tag" for="reaction">YOUR REACTION</label>
+<textarea id="reaction" placeholder="Write your reaction here..."></textarea>
+<div class="actions"><button id="submit">SUBMIT</button><button id="copy">COPY RESPONSE</button></div>
+<div class="result" id="result" aria-live="polite">Choose an answer and write your reaction.</div>
+<p class="small">Your response stays on this device. Nothing is sent to the website owner.</p>
+</section>
+</main>
+<footer>FICTIONAL PRANK SIMULATION • NO DEVICE ACCESS • NO DATA COLLECTION</footer>
+</div>
+<script>
+const byId=id=>document.getElementById(id);
+function show(id){["start","permissions","hacking","reveal"].forEach(x=>byId(x).classList.toggle("hide",x!==id));}
+let started=false,answer="";
+const permissionLines=[
+"[SIMULATED] Checking camera module...",
+"[SIMULATED] Checking microphone module...",
+"[SIMULATED] Checking contacts permission...",
+"[SIMULATED] Previewing storage scan...",
+"[SIMULATED] Checking network status...",
+"[OK] Visual verification complete."
+];
+const hackLines=[
+"boot: starting isolated virtual terminal...",
+"net: mapping fictional network nodes...",
+"auth: checking demo credentials...",
+"scan: indexing imaginary directories...",
+"crypto: running sample decryption routine...",
+"cache: reading simulated memory blocks...",
+"firewall: testing fictional security rules...",
+"trace: generating harmless diagnostic trace...",
+"system: validating demo access token...",
+"status: all virtual checks complete..."
+];
+function addLine(el,line){el.textContent+=(el.textContent?"\n":"")+line;el.scrollTop=el.scrollHeight;}
+function timed(seconds,lines,log,fill,count,status,done){
+ const start=Date.now();let index=0;log.textContent="";
+ const id=setInterval(()=>{
+  const elapsed=(Date.now()-start)/1000,pct=Math.min(100,elapsed/seconds*100);
+  fill.style.width=pct+"%";count.textContent=Math.max(0,Math.ceil(seconds-elapsed))+"s";
+  if(status)status.textContent=pct<35?"INITIALIZING":pct<75?"PROCESSING":"FINALIZING";
+  const target=Math.min(lines.length,Math.floor(pct/100*lines.length)+1);
+  while(index<target)addLine(log,lines[index++]);
+  if(elapsed>=seconds){clearInterval(id);fill.style.width="100%";done();}
+ },100);
+}
+function beginPermissions(){if(started)return;started=true;show("permissions");timed(5,permissionLines,byId("permissionLog"),byId("permissionFill"),byId("permissionCount"),null,beginHacking);}
+function beginHacking(){show("hacking");timed(30,hackLines,byId("hackLog"),byId("hackFill"),byId("hackCount"),byId("hackStatus"),()=>show("reveal"));}
+byId("begin").addEventListener("click",()=>{
+ byId("begin").disabled=true;
+ byId("locationStatus").textContent="Waiting for your choice...";
+ if(!navigator.geolocation){byId("locationStatus").textContent="Location unavailable. Continuing without it.";beginPermissions();return;}
+ let continued=false;
+ const continueOnce=message=>{if(continued)return;continued=true;byId("locationStatus").textContent=message;beginPermissions();};
+ navigator.geolocation.getCurrentPosition(
+  ()=>continueOnce("Location permission granted. No location was saved or sent."),
+  ()=>continueOnce("Location not shared. Continuing without it."),
+  {enableHighAccuracy:false,timeout:7000,maximumAge:0}
+ );
+ setTimeout(()=>continueOnce("No location shared. Continuing without it."),7500);
+});
+byId("yes").onclick=()=>{answer="YES ❤️";byId("result").textContent="Selected: "+answer;};
+byId("no").onclick=()=>{answer="NO 😭";byId("result").textContent="Selected: "+answer;};
+function response(){return "Can I sit with you?\nAnswer: "+(answer||"Not selected")+"\nReaction: "+byId("reaction").value;}
+byId("submit").onclick=()=>{byId("result").textContent="Your response:\n"+response()+"\n\nIt is saved only in this page until it is closed.";};
+byId("copy").onclick=async()=>{try{await navigator.clipboard.writeText(response());byId("result").textContent="Response copied!";}catch(e){byId("result").textContent=response();}};
+</script>
+</body>
+</html>
