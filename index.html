@@ -1,199 +1,214 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#03070a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b0b">
 <title>A Friend's Location</title>
 <style>
-:root{--bg:#03070a;--panel:#071117;--panel2:#091820;--line:#173c42;--green:#57ff9a;--cyan:#49eaff;--red:#ff405d;--muted:#78949b;--white:#e6fff5}
-*{box-sizing:border-box}html{min-height:100%}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#123b35 0,#06120f 38%,#020506 78%);color:var(--white);font-family:Consolas,"Courier New",monospace;padding:18px;display:grid;place-items:center;overflow-x:hidden}
-#matrix{position:fixed;inset:0;width:100%;height:100%;opacity:.19;pointer-events:none;z-index:0}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,#0006 4px);opacity:.25}
-.app{position:relative;z-index:1;width:min(1100px,100%);border:1px solid #23534a;background:#050d10f2;box-shadow:0 0 70px #00ff8a14,0 25px 90px #000b;overflow:hidden}
-.top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 18px;border-bottom:1px solid var(--line);background:#071316}
-.brand{display:flex;align-items:center;gap:11px;color:var(--green);font-weight:bold;letter-spacing:2px;font-size:12px}
-.mark{width:29px;height:29px;border:1px solid var(--green);display:grid;place-items:center;text-shadow:0 0 10px var(--green);box-shadow:inset 0 0 12px #57ff9a20}
-.topright{display:flex;align-items:center;gap:17px;font-size:10px;color:#92b7aa;letter-spacing:1px}
-.live{color:var(--green)}.led{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 9px var(--green)}
-main{padding:clamp(18px,3.4vw,38px)}
-.hide{display:none!important}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--green);text-transform:uppercase}
-h1{font-size:clamp(30px,5vw,55px);line-height:1.05;letter-spacing:-2px;margin:13px 0;color:#f0fff7;text-transform:uppercase}
-.glitch{color:var(--green);text-shadow:2px 0 #00f0ff,-2px 0 #ff3157,0 0 25px #57ff9a40}
-p{color:#a5c0b8;font-size:13px;line-height:1.75;max-width:720px}
-.small{font-size:10px;color:var(--muted)}
-.btn{border:1px solid var(--green);background:#09251b;color:#baffd4;padding:14px 20px;font: bold 11px Consolas,monospace;letter-spacing:1.5px;cursor:pointer;text-transform:uppercase;box-shadow:0 0 18px #57ff9a12;transition:.2s}
-.btn:hover{background:#0d3828;box-shadow:0 0 24px #57ff9a30;transform:translateY(-1px)}
-.btn:disabled{opacity:.5;cursor:wait;transform:none}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.notice{border-left:3px solid var(--cyan);background:#071a20;padding:12px 15px;margin:22px 0;color:#a9c9cc;font-size:11px;line-height:1.7}
+:root{color-scheme:dark;--bg:#050b0b;--panel:#0a1515;--panel2:#0d1d1b;--line:#1c3932;--green:#6dffad;--cyan:#62e9ef;--muted:#78958c;--white:#eafff3;--red:#ff7188}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body{min-height:100svh;background:radial-gradient(ellipse at 50% -15%,#174333 0,#091613 42%,#050909 82%);overflow-x:hidden}
+#matrix{position:fixed;inset:0;width:100%;height:100%;opacity:.11;pointer-events:none}
+.shell{position:relative;z-index:1;width:min(100%,520px);min-height:100svh;margin:auto;background:linear-gradient(180deg,#081311f5,#050b0bf7);border-inline:1px solid #18362d;box-shadow:0 0 70px #0009;display:flex;flex-direction:column}
+.statusbar{height:34px;padding:8px 18px 4px;display:flex;justify-content:space-between;align-items:center;color:#a6c7b6;font-size:10px;letter-spacing:.5px}
+.status-right{display:flex;gap:8px;align-items:center}
+.signal{color:var(--green)}
+header{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#081311d9}
+.brand{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--green)}
+.logo{width:31px;height:31px;border:1px solid #4cbd83;display:grid;place-items:center;border-radius:9px;box-shadow:inset 0 0 15px #54ff9a22,0 0 15px #54ff9a12}
+.status{font-size:9px;color:var(--green);border:1px solid #24583e;border-radius:99px;padding:6px 8px;white-space:nowrap}
+main{padding:22px 17px 28px;flex:1}
+.eyebrow{font-size:9px;color:var(--cyan);letter-spacing:1.8px;text-transform:uppercase}
+h1{font-size:clamp(31px,9vw,46px);line-height:1.03;letter-spacing:-2px;margin:13px 0 12px;text-transform:uppercase}
+.glow{color:var(--green);text-shadow:0 0 22px #58ff9a55}
+p{font-size:12px;line-height:1.75;color:#a4bdb1}
+.muted{color:var(--muted);font-size:10px;line-height:1.6}
+.hero-card{border:1px solid #24503d;border-radius:15px;padding:16px;background:linear-gradient(145deg,#0d241b,#091411 65%);box-shadow:0 12px 35px #0005;position:relative;overflow:hidden}
+.hero-card:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #3b8e5a33;border-radius:50%;right:-85px;top:-85px;box-shadow:0 0 0 20px #3b8e5a0d,0 0 0 42px #3b8e5a08}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9px;color:#9cb8a8}
+.chip{border:1px solid #316749;border-radius:99px;padding:5px 8px;color:var(--green);font-size:8px;letter-spacing:1px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.stat{background:#0a1715;border:1px solid #1b3930;border-radius:10px;padding:11px 9px;min-width:0}
+.stat label{display:block;color:#78998b;font-size:8px;letter-spacing:1px;margin-bottom:7px}
+.stat strong{font-size:10px;color:var(--green);font-weight:600;overflow-wrap:anywhere}
+.notice{margin:15px 0;padding:12px;border:1px solid #17453d;border-radius:10px;background:#071815;color:#a4c4b7;font-size:10px;line-height:1.65}
 .notice b{color:var(--cyan)}
-.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}
-.hudbox{border:1px solid var(--line);background:#061116;padding:11px 13px;min-width:0}
-.hudbox label{display:block;color:#6f9994;font-size:9px;letter-spacing:1.5px;margin-bottom:7px}
-.hudbox strong{color:var(--green);font-size:13px;font-weight:normal;overflow-wrap:anywhere}
-.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(210px,.8fr);gap:12px}
-.panel{border:1px solid var(--line);background:#030a0d;min-width:0}
-.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 13px;border-bottom:1px solid var(--line);background:#08171a;color:#b9d5ca;font-size:10px;letter-spacing:1.2px}
-.tag{font-size:9px;color:var(--green);border:1px solid #286349;padding:4px 7px}
-.terminal{height:310px;overflow:auto;padding:14px;color:#78ffad;font-size:11px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
-.terminal .dim{color:#638b83}.terminal .cyan{color:var(--cyan)}.terminal .red{color:var(--red)}
-.side{padding:13px}
-.metric{margin:13px 0}
-.metrichead{display:flex;justify-content:space-between;color:#8caea4;font-size:9px;margin-bottom:7px}
-.bar{height:5px;background:#10251f;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1e9d61,var(--green));box-shadow:0 0 10px var(--green);transition:width .2s}
-.map{height:140px;position:relative;overflow:hidden;border:1px solid #173e38;background-color:#04110f;background-image:linear-gradient(#1d493d55 1px,transparent 1px),linear-gradient(90deg,#1d493d55 1px,transparent 1px);background-size:18px 18px}
-.map:before,.map:after{content:"";position:absolute;background:#1d5946;height:1px;width:150%;top:50%;left:-20%;transform:rotate(28deg)}
-.map:after{transform:rotate(-30deg)}
-.radar{position:absolute;width:100px;height:100px;border:1px solid #57ff9a77;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 20px #57ff9a20}
-.radar:before,.radar:after{content:"";position:absolute;border:1px solid #57ff9a55;border-radius:50%;inset:15px}.radar:after{inset:31px}
-.pin{position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);transform:translate(-50%,-50%)}
-.progress{margin-top:16px}.progresshead{display:flex;justify-content:space-between;color:#83a49a;font-size:9px;letter-spacing:1px;margin-bottom:7px}
-.track{height:7px;background:#11251e}.fill{height:100%;width:0;background:linear-gradient(90deg,#15864c,#57ff9a,#49eaff);box-shadow:0 0 12px #57ff9a66;transition:width .1s linear}
-.reveal{text-align:center;padding:12px 0}.question{font-size:clamp(29px,6vw,54px);font-weight:bold;color:#fff;letter-spacing:-2px;margin:20px 0}.heart{color:#ff6684;text-shadow:0 0 20px #ff3157}
-.choices{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0}.choices .btn{min-width:150px;font-size:14px;padding:17px}.yes{border-color:#57ff9a}.no{border-color:#ff405d;color:#ff9aaa;background:#260b11}
-textarea{width:100%;min-height:95px;background:#030a0d;color:#dffff0;border:1px solid var(--line);padding:13px;font:12px Consolas,monospace;resize:vertical}
-.result{margin-top:12px;padding:13px;border:1px dashed #2b6649;color:#baffd4;font-size:11px;line-height:1.7;white-space:pre-wrap}
-footer{border-top:1px solid var(--line);padding:12px 17px;color:#52766c;font-size:9px;letter-spacing:1.2px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:700px){.layout{grid-template-columns:1fr}.terminal{height:250px}.hud{grid-template-columns:1fr 1fr}.topright{gap:8px;font-size:8px}}
-@media(max-width:430px){body{padding:0}.app{min-height:100vh;border-left:0;border-right:0}.top{padding:12px}.brand{font-size:10px;letter-spacing:1px}.topright span:last-child{display:none}.hudbox strong{font-size:11px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button{font:inherit;touch-action:manipulation}
+.primary{width:100%;border:1px solid #70ffad;border-radius:11px;padding:16px 14px;background:linear-gradient(100deg,#12452d,#0d3021);color:#eafff3;font-size:12px;font-weight:800;letter-spacing:1.4px;box-shadow:0 0 24px #56ff9a18;cursor:pointer;min-height:52px}
+.primary:active,.choice:active{transform:scale(.985)}
+.primary:disabled{opacity:.5}
+.panel{border:1px solid var(--line);border-radius:13px;background:#07100f;overflow:hidden;margin-top:14px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 13px;background:#0b1b17;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:1px;color:#bdd8c8}
+.panel-head small{color:var(--green);font-size:8px}
+.terminal{height:220px;overflow:auto;padding:13px;color:#7dffb0;font-size:10px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.line-cyan{color:var(--cyan)}.line-red{color:var(--red)}.line-muted{color:#79978b}
+.progress-wrap{margin-top:15px}
+.progress-label{display:flex;justify-content:space-between;color:#91afa0;font-size:9px;margin-bottom:8px;letter-spacing:.6px}
+.track{height:6px;border-radius:99px;background:#14251f;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#209b5a,#70ffad,#62e9ef);box-shadow:0 0 13px #70ffad88;transition:width .12s linear;border-radius:99px}
+.telemetry{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px}
+.meter{background:#091613;border:1px solid #17372c;border-radius:9px;padding:10px}
+.meter-top{display:flex;justify-content:space-between;font-size:8px;color:#92ad9f;margin-bottom:8px}
+.meter-track{height:4px;background:#1a2a22;border-radius:9px;overflow:hidden}
+.meter-fill{height:100%;width:0;background:var(--green);transition:width .2s}
+.map{height:145px;margin:12px;border:1px solid #1b4837;border-radius:9px;position:relative;overflow:hidden;background-color:#071510;background-image:linear-gradient(#2d725033 1px,transparent 1px),linear-gradient(90deg,#2d725033 1px,transparent 1px);background-size:19px 19px}
+.ring{position:absolute;left:50%;top:50%;width:105px;height:105px;transform:translate(-50%,-50%);border:1px solid #65ffab88;border-radius:50%;box-shadow:0 0 22px #65ffab1c}
+.ring:before,.ring:after{content:"";position:absolute;inset:17px;border:1px solid #65ffab55;border-radius:50%}.ring:after{inset:36px}
+.dot{position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);background:var(--green);border-radius:50%;box-shadow:0 0 14px var(--green)}
+.reveal{text-align:center;padding-top:10px}
+.question{font-size:clamp(28px,8vw,40px);font-weight:900;letter-spacing:-1.8px;line-height:1.1;margin:25px 0 10px}
+.heart{color:#ff7890;text-shadow:0 0 18px #ff3d70}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.choice{border-radius:11px;min-height:55px;font-size:14px;font-weight:800;cursor:pointer;background:#0d2c1d;border:1px solid var(--green);color:#dffff0}
+.choice.no{background:#260e16;border-color:#a9445c;color:#ffb1c0}
+textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid #24463a;background:#06100d;color:#eafff3;padding:12px;font:11px/1.6 inherit;resize:vertical}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.actions button{min-height:47px;font-size:10px}
+.result{margin-top:12px;padding:12px;border:1px dashed #32684b;border-radius:10px;color:#c8ffdc;font-size:10px;line-height:1.7;white-space:pre-wrap;text-align:left;overflow-wrap:anywhere}
+footer{padding:14px 17px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:#648276;font-size:8px;letter-spacing:.7px;line-height:1.7;display:flex;justify-content:space-between;gap:8px}
+.hide{display:none!important}
+@media(min-width:700px){body{padding:20px 0}.shell{min-height:calc(100svh - 40px);border:1px solid #1d4234;border-radius:22px;overflow:hidden}header{padding-inline:22px}main{padding:26px 22px}.terminal{height:250px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="matrix"></canvas>
-<div class="app">
-<header class="top">
- <div class="brand"><span class="mark">⌘</span><span>A FRIEND'S LOCATION</span></div>
- <div class="topright"><span><i class="led"></i><span id="sysState" class="live">SYSTEM ONLINE</span></span><span id="clock">00:00:00</span></div>
-</header>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="shell">
+<div class="statusbar"><span id="phoneTime">09:41</span><span class="status-right"><span class="signal">▮▮▮</span><span>4G</span><span>▰</span></span></div>
+<header><div class="brand"><span class="logo">⌘</span><span>A FRIEND'S LOCATION</span></div><span class="status" id="state">● STANDBY</span></header>
 <main>
 <section id="start">
- <div class="eyebrow">[ Secure terminal // session 001 ]</div>
- <h1>Initiate <span class="glitch">access</span><br>sequence_</h1>
- <p>A mysterious session is waiting. Start the sequence and watch the terminal come alive. Browser location is optional; you can decline it and continue.</p>
- <div class="hud">
-  <div class="hudbox"><label>CONNECTION</label><strong>LOCAL DEMO</strong></div>
-  <div class="hudbox"><label>ENCRYPTION</label><strong>AES-256 // VISUAL</strong></div>
-  <div class="hudbox"><label>SESSION STATUS</label><strong>STANDBY</strong></div>
+<div class="eyebrow">PRIVATE SESSION / DEMO 001</div>
+<h1>Unknown<br><span class="glow">connection_</span></h1>
+<p>A secure-looking terminal has been prepared for you. Start the visual sequence to reveal the hidden message.</p>
+<div class="hero-card">
+ <div class="hero-top"><span>DEVICE INTERFACE</span><span class="chip">MOBILE MODE</span></div>
+ <div class="stats">
+  <div class="stat"><label>SESSION</label><strong>LOCAL DEMO</strong></div>
+  <div class="stat"><label>SECURITY</label><strong>SIMULATED</strong></div>
+  <div class="stat"><label>STATUS</label><strong>READY</strong></div>
  </div>
- <div class="notice"><b>PRIVACY //</b> This is a fictional hacker-style animation. It does not access camera, microphone, contacts, files, accounts or networks. Location is optional and is not saved or transmitted.</div>
- <div class="row"><button class="btn" id="begin">[ START SEQUENCE ]</button></div>
- <p class="small" id="locationStatus" aria-live="polite">Awaiting user input...</p>
+ <div class="muted">TARGET: THIS BROWSER<br>MODE: VISUAL SIMULATION ONLY</div>
+</div>
+<div class="notice"><b>PRIVACY NOTICE //</b> This is a fictional hacker-style experience. It will not request phone permissions or access location, camera, microphone, contacts, files, apps, accounts, or networks. Nothing is collected or uploaded.</div>
+<button class="primary" id="begin">INITIALIZE SEQUENCE　›</button>
+<p class="muted" style="text-align:center;margin-top:12px">Best viewed in portrait mode · Tap to continue</p>
 </section>
 
-<section id="permissions" class="hide">
- <div class="eyebrow">[ Phase 01 // system reconnaissance ]</div>
- <h1>Scanning <span class="glitch">modules_</span></h1>
- <div class="hud">
-  <div class="hudbox"><label>HOST</label><strong>DEMO-NODE-07</strong></div>
-  <div class="hudbox"><label>MODE</label><strong>SIMULATED</strong></div>
-  <div class="hudbox"><label>TIME LIMIT</label><strong>00:10 SEC</strong></div>
+<section id="scan" class="hide">
+<div class="eyebrow">PHASE 01 / DEVICE DIAGNOSTICS</div>
+<h1>System <span class="glow">scan_</span></h1>
+<p>Running a simulated interface check. No phone settings or private information are accessed.</p>
+<div class="panel">
+ <div class="panel-head"><span>DIAGNOSTIC TERMINAL</span><small>● SIMULATION</small></div>
+ <div class="terminal" id="scanLog" aria-live="polite"></div>
+</div>
+<div class="panel">
+ <div class="panel-head"><span>LIVE TELEMETRY</span><small>DEMO DATA</small></div>
+ <div class="telemetry">
+  <div class="meter"><div class="meter-top"><span>CPU LOAD</span><span id="cpuText">--</span></div><div class="meter-track"><div class="meter-fill" id="cpuBar"></div></div></div>
+  <div class="meter"><div class="meter-top"><span>MEMORY</span><span id="memText">--</span></div><div class="meter-track"><div class="meter-fill" id="memBar"></div></div></div>
  </div>
- <div class="layout">
-  <div class="panel"><div class="panelhead"><span>ROOT@DEMO: /SYSTEM/CHECK</span><span class="tag">LIVE FEED</span></div><div class="terminal" id="permissionLog" aria-live="polite"></div></div>
-  <div class="panel"><div class="panelhead">SYSTEM TELEMETRY <span class="tag">SIM</span></div><div class="side">
-   <div class="metric"><div class="metrichead"><span>CPU LOAD</span><span id="cpuVal">--</span></div><div class="bar"><span id="cpuBar"></span></div></div>
-   <div class="metric"><div class="metrichead"><span>MEMORY</span><span id="memVal">--</span></div><div class="bar"><span id="memBar"></span></div></div>
-   <div class="metric"><div class="metrichead"><span>MODULE STATUS</span><span class="live">DEMO</span></div><div class="map"><div class="radar"></div><div class="pin"></div></div></div>
-  </div></div>
- </div>
- <div class="progress"><div class="progresshead"><span>MODULE VERIFICATION</span><span id="permissionCount">10s</span></div><div class="track"><div class="fill" id="permissionFill"></div></div></div>
+ <div class="map"><div class="ring"></div><div class="dot"></div></div>
+</div>
+<div class="progress-wrap"><div class="progress-label"><span>CHECKING MODULES</span><span id="scanCount">10s</span></div><div class="track"><div class="fill" id="scanFill"></div></div></div>
 </section>
 
-<section id="hacking" class="hide">
- <div class="eyebrow">[ Phase 02 // virtual terminal intrusion simulation ]</div>
- <h1 class="glitch">Executing<br>sequence_</h1>
- <div class="hud">
-  <div class="hudbox"><label>REMOTE HOST</label><strong>192.0.2.42 // TEST IP</strong></div>
-  <div class="hudbox"><label>TRACE ROUTE</label><strong>LOCAL SANDBOX</strong></div>
-  <div class="hudbox"><label>TIME REMAINING</label><strong id="hackCount">30s</strong></div>
+<section id="terminalStage" class="hide">
+<div class="eyebrow">PHASE 02 / VIRTUAL TERMINAL</div>
+<h1 class="glow">Executing_</h1>
+<p>Rendering a fictional network-security sequence inside this page.</p>
+<div class="stats">
+ <div class="stat"><label>HOST</label><strong>DEMO-NODE</strong></div>
+ <div class="stat"><label>ROUTE</label><strong>LOCAL ONLY</strong></div>
+ <div class="stat"><label>TIME</label><strong id="hackCount">30s</strong></div>
+</div>
+<div class="panel">
+ <div class="panel-head"><span>ROOT@MOBILE: ~</span><small>● RUNNING</small></div>
+ <div class="terminal" id="hackLog" aria-live="polite"></div>
+</div>
+<div class="panel">
+ <div class="panel-head"><span>NETWORK VISUALIZER</span><small>FICTIONAL</small></div>
+ <div class="map"><div class="ring"></div><div class="dot"></div></div>
+ <div class="telemetry">
+  <div class="meter"><div class="meter-top"><span>MOCK PACKETS</span><span id="packetText">0000</span></div><div class="meter-track"><div class="meter-fill" id="packetBar"></div></div></div>
+  <div class="meter"><div class="meter-top"><span>FIREWALL</span><span>DEMO</span></div><div class="meter-track"><div class="meter-fill" style="width:100%"></div></div></div>
  </div>
- <div class="layout">
-  <div class="panel"><div class="panelhead"><span>root@demo-terminal:~#</span><span class="tag">EXECUTING</span></div><div class="terminal" id="hackLog" aria-live="polite"></div></div>
-  <div class="panel"><div class="panelhead">NETWORK VISUALIZER <span class="tag">SIMULATED</span></div><div class="side">
-   <div class="map" style="height:190px"><div class="radar"></div><div class="pin"></div></div>
-   <div class="metric"><div class="metrichead"><span>PACKETS PROCESSED</span><span id="packetVal">0000</span></div><div class="bar"><span id="packetBar"></span></div></div>
-   <div class="metric"><div class="metrichead"><span>FIREWALL STATUS</span><span class="live">DEMO ONLY</span></div><div class="bar"><span style="width:100%"></span></div></div>
-   <p class="small">TEST ENVIRONMENT // NO REAL NETWORK ACTIVITY</p>
-  </div></div>
- </div>
- <div class="progress"><div class="progresshead"><span id="hackStatus">INITIALIZING</span><span id="hackPct">00%</span></div><div class="track"><div class="fill" id="hackFill"></div></div></div>
+</div>
+<div class="progress-wrap"><div class="progress-label"><span id="hackStatus">INITIALIZING</span><span id="hackPct">00%</span></div><div class="track"><div class="fill" id="hackFill"></div></div></div>
 </section>
 
 <section id="reveal" class="reveal hide">
- <div class="eyebrow">[ Sequence complete // final message decrypted ]</div>
- <h1 class="glitch">ACCESS GRANTED ✓</h1>
- <p style="margin:0 auto">All that dramatic hacking... just to ask you one thing.</p>
- <div class="question">CAN I SIT WITH YOU? <span class="heart">♥</span></div>
- <div class="choices"><button class="btn yes" id="yes">YES ❤️</button><button class="btn no" id="no">NO 😭</button></div>
- <div style="text-align:left"><label class="eyebrow" for="reaction">[ ENTER YOUR REACTION ]</label><textarea id="reaction" placeholder="Type your message..."></textarea></div>
- <div class="row" style="justify-content:center"><button class="btn" id="submit">[ SAVE ANSWER ]</button><button class="btn" id="copy">[ COPY RESPONSE ]</button></div>
- <div class="result" id="result" aria-live="polite">Waiting for response...</div>
- <p class="small" style="margin:16px auto 0">Response remains on this device. Nothing is uploaded or sent.</p>
+<div class="eyebrow">SEQUENCE COMPLETE / MESSAGE DECODED</div>
+<h1 class="glow">ACCESS GRANTED ✓</h1>
+<p>All that dramatic terminal activity... just to ask you one thing.</p>
+<div class="question">CAN I SIT<br>WITH YOU? <span class="heart">♥</span></div>
+<div class="choices"><button class="choice" id="yes">YES ❤️</button><button class="choice no" id="no">NO 😭</button></div>
+<div style="text-align:left"><label class="eyebrow" for="reaction">YOUR REACTION</label><textarea id="reaction" placeholder="Type your message here..."></textarea></div>
+<div class="actions"><button class="primary" id="save">SAVE ON THIS PHONE</button><button class="primary" id="copy">COPY RESPONSE</button></div>
+<div class="result" id="result" aria-live="polite">Waiting for your answer...</div>
+<p class="muted">Your response stays in this browser. It is not sent to anyone.</p>
 </section>
 </main>
-<footer><span>CYBER INTERFACE // VISUAL EXPERIENCE ONLY</span><span>NO DATA COLLECTION • NO DEVICE ACCESS</span></footer>
+<footer><span>VISUAL EXPERIENCE ONLY</span><span>NO PERMISSIONS · NO DATA UPLOAD</span></footer>
 </div>
 <script>
-const $=id=>document.getElementById(id),sections=["start","permissions","hacking","reveal"];
+const $=id=>document.getElementById(id);
+const sections=["start","scan","terminalStage","reveal"];
 let started=false,answer="";
-function show(id){sections.forEach(s=>$(s).classList.toggle("hide",s!==id));}
-function addLine(el,text,kind=""){const d=document.createElement("div");if(kind)d.style.color=kind==="red"?"#ff405d":kind==="cyan"?"#49eaff":"#57ff9a";d.textContent=text;el.appendChild(d);el.scrollTop=el.scrollHeight;}
-function clock(){const d=new Date();$("clock").textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,"0")).join(":");}setInterval(clock,1000);clock();
-// Decorative matrix rain only; it does not read or transmit any information.
-(()=>{const c=$("matrix"),ctx=c.getContext("2d");let w,h,cols,drops;const chars="アイウエオカキクケコ012345789ABCDEF";function size(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/17);drops=Array(cols).fill(1);}size();addEventListener("resize",size);setInterval(()=>{ctx.fillStyle="rgba(2,7,8,.09)";ctx.fillRect(0,0,w,h);ctx.fillStyle="#35d985";ctx.font="13px monospace";for(let i=0;i<drops.length;i++){const ch=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(ch,i*17,drops[i]*16);if(drops[i]*16>h&&Math.random()>.975)drops[i]=0;drops[i]++;}},55);})();
-const perm=[
-["[BOOT] Initializing demo kernel...", "green"],
-["[CHECK] Browser interface detected.", "cyan"],
-["[SIM] Camera module: visual status only.", "green"],
-["[SIM] Microphone module: visual status only.", "green"],
-["[SIM] Contacts module: visual status only.", "green"],
-["[SIM] Storage module: visual status only.", "green"],
-["[SCAN] Rendering local diagnostic grid...", "cyan"],
-["[NET] Network activity: none (offline simulation).", "green"],
-["[AUTH] Demo token generated locally.", "cyan"],
-["[OK] Verification complete. No device data accessed.", "green"]
+function show(id){sections.forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function addLine(el,text,kind){const d=document.createElement("div");d.textContent=text;d.className=kind==="cyan"?"line-cyan":kind==="muted"?"line-muted":kind==="red"?"line-red":"";el.appendChild(d);el.scrollTop=el.scrollHeight;}
+function tick(){const d=new Date();$("phoneTime").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}tick();setInterval(tick,15000);
+(()=>{const c=$("matrix"),ctx=c.getContext("2d");let w,h,cols,drops;const chars="アイウエオカキクケコ0123456789ABCDEF";function resize(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/16);drops=Array(cols).fill(1)}resize();addEventListener("resize",resize);setInterval(()=>{ctx.fillStyle="rgba(3,9,8,.12)";ctx.fillRect(0,0,w,h);ctx.fillStyle="#3be58b";ctx.font="12px monospace";for(let i=0;i<drops.length;i++){ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*16,drops[i]*15);if(drops[i]*15>h&&Math.random()>.975)drops[i]=0;drops[i]++;}},65)})();
+const scanLines=[
+["[BOOT] Loading visual diagnostic engine...","green"],
+["[CHECK] Browser display interface detected.","cyan"],
+["[SIM] Camera module status: not accessed.","green"],
+["[SIM] Microphone module status: not accessed.","green"],
+["[SIM] Contacts module status: not accessed.","green"],
+["[SIM] Storage module status: not accessed.","green"],
+["[SCAN] Drawing local diagnostic grid...","cyan"],
+["[NET] External network activity: none.","green"],
+["[AUTH] Temporary demo token created locally.","cyan"],
+["[OK] Visual check complete. No phone data accessed.","green"]
 ];
-const hack=[
-["root@demo:~# initialize --sandbox", "green"],
-["[+] Loading isolated visual environment...", "cyan"],
-["[+] Resolving TEST-NODE-07 (documentation address)...", "green"],
-["[+] Mapping fictional network topology...", "cyan"],
-["[+] Checking sample port-status table...", "green"],
-["[+] Running mock authentication sequence...", "cyan"],
-["[+] Simulating encrypted data blocks...", "green"],
-["[+] Rendering firewall diagnostic overlay...", "cyan"],
-["[+] Generating synthetic packet stream...", "green"],
-["[+] Verifying local demo token...", "cyan"],
-["[+] No external host contacted. Sandbox intact.", "green"],
-["root@demo:~# decrypt final_message.dat", "green"],
-["[OK] Final message decoded successfully.", "green"]
+const hackLines=[
+["mobile@demo:~$ initialize --visual-mode","green"],
+["[+] Starting isolated browser simulation...","cyan"],
+["[+] Loading fictional network map...","green"],
+["[+] Rendering encrypted data animation...","cyan"],
+["[+] Checking sample security rules...","green"],
+["[+] Running mock authentication sequence...","cyan"],
+["[+] Simulating secure data blocks...","green"],
+["[+] Updating virtual firewall display...","cyan"],
+["[+] Generating synthetic packet activity...","green"],
+["[+] Verifying local demo token...","cyan"],
+["[+] No external device or server contacted.","green"],
+["mobile@demo:~$ decode final_message.dat","green"],
+["[OK] Final message decoded successfully.","green"]
 ];
-function timed(seconds,lines,log,fill,count,status,done){
+function runTimer(seconds,lines,log,fill,count,done,status){
  const start=Date.now();let last=-1;log.textContent="";
- const id=setInterval(()=>{const elapsed=(Date.now()-start)/1000,p=Math.min(1,elapsed/seconds),n=Math.min(lines.length,Math.floor(p*lines.length)+1);
+ const timer=setInterval(()=>{const elapsed=(Date.now()-start)/1000,p=Math.min(1,elapsed/seconds),n=Math.min(lines.length,Math.floor(p*lines.length)+1);
  fill.style.width=(p*100)+"%";if(count)count.textContent=Math.ceil(seconds-elapsed)+"s";
- if(status)status.textContent=p<.3?"INITIALIZING":p<.7?"PROCESSING": "FINALIZING";
+ if(status)status.textContent=p<.3?"INITIALIZING":p<.75?"PROCESSING":"FINALIZING";
  if($("hackPct"))$("hackPct").textContent=String(Math.floor(p*100)).padStart(2,"0")+"%";
  while(last<n-1){last++;addLine(log,lines[last][0],lines[last][1]);}
- const v=Math.floor(18+Math.random()*55);if($("cpuVal")){$("cpuVal").textContent=v+"%";$("cpuBar").style.width=v+"%";$("memVal").textContent=(32+Math.floor(Math.random()*40))+"%";$("memBar").style.width=$("memVal").textContent;}
- if($("packetVal")){$("packetVal").textContent=String(Math.floor(p*9800)).padStart(4,"0");$("packetBar").style.width=(p*100)+"%";}
- if(p>=1){clearInterval(id);if(count)count.textContent="0s";fill.style.width="100%";done();}
+ const cpu=20+Math.floor(Math.random()*58),mem=34+Math.floor(Math.random()*43);
+ if($("cpuText")){$("cpuText").textContent=cpu+"%";$("cpuBar").style.width=cpu+"%";$("memText").textContent=mem+"%";$("memBar").style.width=mem+"%";}
+ if($("packetText")){$("packetText").textContent=String(Math.floor(p*9876)).padStart(4,"0");$("packetBar").style.width=(p*100)+"%";}
+ if(p>=1){clearInterval(timer);if(count)count.textContent="0s";fill.style.width="100%";done();}
  },100);
 }
-function stage1(){show("permissions");$("sysState").textContent="SCANNING";timed(10,perm,$("permissionLog"),$("permissionFill"),$("permissionCount"),null,stage2);}
-function stage2(){show("hacking");$("sysState").textContent="EXECUTING";timed(30,hack,$("hackLog"),$("hackFill"),$("hackCount"),$("hackStatus"),()=>{$("sysState").textContent="DECRYPTED";show("reveal");});}
-$("begin").addEventListener("click",()=>{if(started)return;started=true;$("begin").disabled=true;$("sysState").textContent="LOCATION CHECK";$("locationStatus").textContent="Location is optional. Waiting for browser response...";
- if(!navigator.geolocation){$("locationStatus").textContent="Location unavailable. Starting demo.";stage1();return;}
- let done=false;const proceed=msg=>{if(done)return;done=true;$("locationStatus").textContent=msg;stage1();};
- navigator.geolocation.getCurrentPosition(()=>proceed("Permission granted. Location was not saved or sent."),()=>proceed("Location not shared. Starting demo."),{timeout:6500,maximumAge:0});
- setTimeout(()=>proceed("No location shared. Starting demo."),7000);
-});
-function select(a){answer=a;$("result").textContent="Selected: "+answer;}
-$("yes").onclick=()=>select("YES ❤️");$("no").onclick=()=>select("NO 😭");
+function phaseTwo(){show("terminalStage");$("state").textContent="● RUNNING";runTimer(30,hackLines,$("hackLog"),$("hackFill"),$("hackCount"),()=>{show("reveal");$("state").textContent="● COMPLETE";},$("hackStatus"));}
+$("begin").addEventListener("click",()=>{if(started)return;started=true;$("begin").disabled=true;$("state").textContent="● SCANNING";show("scan");runTimer(10,scanLines,$("scanLog"),$("scanFill"),$("scanCount"),phaseTwo);});
+function choose(value){answer=value;$("result").textContent="Selected answer: "+answer;}
+$("yes").onclick=()=>choose("YES ❤️");$("no").onclick=()=>choose("NO 😭");
 function response(){return "Can I sit with you?\nAnswer: "+(answer||"Not selected")+"\nReaction: "+$("reaction").value.trim();}
-$("submit").onclick=()=>{$("result").textContent="Your response:\n"+response()+"\n\nShown only on this device."};
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(response());$("result").textContent="Response copied to clipboard.";}catch(e){$("result").textContent=response()+"\n\nClipboard unavailable. Select the text to copy it.";}};
+$("save").onclick=()=>$("result").textContent="Your response (shown only on this phone):\n"+response();
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(response());$("result").textContent="Response copied. It has not been sent."; }catch(e){$("result").textContent=response()+"\nClipboard is unavailable here. You can select and copy the text."; }};
 </script>
-</body></html>
+</body>
+</html>
