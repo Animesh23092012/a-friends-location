@@ -55,6 +55,15 @@ button:active{transform:scale(.98)}
 @keyframes float{50%{transform:translateY(-13px) rotate(18deg);opacity:1}}
 @media(max-width:440px){.card{border-radius:28px}.shell{border-radius:29px}.clock{gap:6px}.unit{min-width:0;flex:1;padding:12px 4px}.unit small{font-size:8px}.actions button{width:100%}.s1,.s2{top:15%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+.wish-picker{margin:26px auto 0;max-width:570px;padding:18px;border:1px solid #ffffff25;border-radius:22px;background:#ffffff08}
+.wish-picker .hint{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#c8bee9;margin-bottom:13px}
+.wish-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.wish-tabs button{padding:10px 14px;font-size:11px;color:#eee7ff;background:#ffffff0c;border:1px solid #ffffff25}
+.wish-tabs button.active{color:#1b1235;background:linear-gradient(100deg,#ffe58b,#ff9bd9,#a8a0ff);border-color:transparent}
+.message .wish-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#80f4ff}
+.shareline{margin-top:18px}
+.shareline button{font-size:11px;padding:11px 16px}
 </style>
 </head>
 <body>
@@ -73,16 +82,24 @@ button:active{transform:scale(.98)}
 <div class="unit"><strong id="minutes">00</strong><small>Minutes</small></div>
 <div class="unit"><strong id="seconds">00</strong><small>Seconds</small></div>
 </div>
+<div class="wish-picker">
+<div class="hint">Choose the wish you want to open</div>
+<div class="wish-tabs" role="group" aria-label="Choose greeting type">
+<button class="active" data-wish="everyone">🌍 Everyone</button>
+<button data-wish="friends">🫶 Friends</button>
+<button data-wish="family">🏡 Family</button>
+</div>
+</div>
 <div class="actions">
 <button class="primary" id="open">✨ Unwrap your wishes</button>
 <button class="secondary" id="celebrate">🎆 Make it sparkle</button>
 </div>
 <div class="message" id="message">
-<div class="overline">A little note from me to you</div>
+<div class="wish-label" id="wishLabel">A wish for everyone</div><div class="overline">A little note from me to you</div>
 <h2>Happy New Year 2027!</h2>
-<p>May this year fill your days with laughter, your heart with peace, and your life with wonderful surprises. May you discover new opportunities, achieve the goals that matter to you, and make memories worth keeping. Whatever comes your way, keep shining and make every moment count!</p>
+<p id="wishText">May this year fill your days with laughter, your heart with peace, and your life with wonderful surprises. May you discover new opportunities, achieve the goals that matter to you, and make memories worth keeping. Whatever comes your way, keep shining and make every moment count!</p>
 <div class="emojirow">🌈 🎉 🥳 💫</div>
-<div class="signature">Sending you lots of good wishes,<strong>Animesh Kumar Sahu</strong></div>
+<div class="signature">Sending you lots of good wishes,<strong>Animesh Kumar Sahu</strong></div><div class="shareline"><button class="secondary" id="share">↗ Share this greeting</button></div>
 </div>
 <div class="bottom">A tiny website · A whole lot of wishes · 2027</div>
 </section></div></main>
@@ -100,6 +117,23 @@ function animate(){c.clearRect(0,0,W,H);for(const s of stars){s.a+=s.d;if(s.a>1|
 function showCelebration(){burst(innerWidth*(.18+Math.random()*.64),innerHeight*(.12+Math.random()*.42),110);setTimeout(()=>burst(innerWidth*(.18+Math.random()*.64),innerHeight*(.12+Math.random()*.42),85),180);setTimeout(()=>burst(innerWidth*.5,innerHeight*.28,100),360)}
 document.getElementById('open').addEventListener('click',()=>{document.getElementById('message').classList.add('open');document.getElementById('message').scrollIntoView({behavior:'smooth',block:'nearest'});showCelebration()});
 document.getElementById('celebrate').addEventListener('click',showCelebration);
+
+const wishes={
+everyone:{label:'A wish for everyone',text:'May this year bring you happiness, good health, peaceful days and exciting new opportunities. Keep learning, keep smiling and make beautiful memories. You deserve a year full of wonderful moments!'},
+friends:{label:'A wish for my friends',text:'To all the amazing people who make life more fun: may our laughs get louder, our memories get better and our friendship grow stronger. Let’s make 2027 a year to remember!'},
+family:{label:'A wish for my family',text:'To my wonderful family: thank you for the love, care and support. May our home stay filled with happiness, good health, togetherness and countless reasons to smile throughout 2027.'}
+};
+document.querySelectorAll('[data-wish]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-wish]').forEach(b=>b.classList.toggle('active',b===btn));
+ const w=wishes[btn.dataset.wish];document.getElementById('wishLabel').textContent=w.label;document.getElementById('wishText').textContent=w.text;
+ document.getElementById('message').classList.add('open');showCelebration();
+}));
+document.getElementById('share').addEventListener('click',async()=>{
+ const data={title:'A Little Universe of Wishes • 2027',text:'A little New Year surprise for you ✨ Open this greeting:',url:location.href};
+ try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);document.getElementById('share').textContent='✓ Link copied!';}}
+ catch(e){if(e.name!=='AbortError'){document.getElementById('share').textContent='Copy the website link from your browser';}}
+});
+
 window.addEventListener('resize',size);size();animate();
 setInterval(()=>{if(Math.random()>.38)burst(innerWidth*Math.random(),innerHeight*(.12+Math.random()*.4),55)},3100);
 </script>
